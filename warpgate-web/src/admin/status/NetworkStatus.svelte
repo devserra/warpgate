@@ -5,6 +5,7 @@
     import HelpText from 'admin/lib/HelpText.svelte'
     import Loadable from 'common/Loadable.svelte'
     import RelativeDate from 'common/RelativeDate.svelte'
+    import { valueLabel } from 'i18n/values'
     import Fa from 'svelte-fa'
 
     const stateBadges: Record<ListenerState, string> = {
@@ -27,7 +28,7 @@
                     <div class="list-group-item">
                         <div class="d-flex align-items-center gap-3">
                             <Badge color={stateBadges[listener.state]}>
-                                {listener.state}
+                                {valueLabel(listener.state)}
                             </Badge>
                             <div class="flex-grow-1">
                                 <div class="d-flex align-items-center gap-2">

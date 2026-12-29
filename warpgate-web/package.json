@@ -13,6 +13,9 @@
         "lint": "biome ci && svelte-check",
         "biome": "biome",
         "format": "biome check --fix && biome format --fix",
+        "i18n": "wuchale --clean --log-level warn && node src/i18n/check.mjs",
+        "precheck": "wuchale --log-level warn",
+        "prelint": "wuchale --log-level warn",
         "postinstall": "npm run openapi:client:gateway && npm run openapi:client:admin",
         "openapi:schema:gateway": "cargo run -p warpgate-protocol-http > src/gateway/lib/openapi-schema.json",
         "openapi:schema:admin": "cargo run -p warpgate-admin > src/admin/lib/openapi-schema.json",
@@ -36,6 +39,7 @@
         "@sveltestrap/sveltestrap": "^7",
         "@tsconfig/svelte": "^5.0.9",
         "@types/qrcode": "^1.5.6",
+        "@wuchale/svelte": "0.21.4",
         "@xterm/addon-fit": "^0.11",
         "@xterm/addon-unicode11": "^0.9",
         "@xterm/xterm": "^6.0",
@@ -60,6 +64,7 @@
         "tslib": "^2.9.1",
         "typescript": "^5.9.3",
         "vite": "^8.4.4",
+        "wuchale": "0.26.7",
         "zmodem.js": "^0.1.10"
     },
     "overrides": {

@@ -4,6 +4,7 @@
     import AsyncButton from 'common/AsyncButton.svelte'
     import { stringifyError } from 'common/errors'
     import GroupColorIcon from 'common/GroupColorIcon.svelte'
+    import { valueLabel } from 'i18n/values'
     import { link, replace } from 'svelte-spa-router'
     import { VALID_CHOICES } from './common'
 
@@ -77,10 +78,10 @@
                             e.preventDefault()
                             color = value
                         }}
-                        title={value || 'None'}
+                        title={valueLabel(value) || 'None'}
                     >
                         <GroupColorIcon color={value} />
-                        <span>{value || 'None'}</span>
+                        <span>{valueLabel(value) || 'None'}</span>
                     </button>
                 {/each}
             </div>

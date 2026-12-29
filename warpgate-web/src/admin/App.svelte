@@ -12,6 +12,7 @@
     import ThemeSwitcher from 'common/ThemeSwitcher.svelte'
     import { SyncStatus } from 'gateway/lib/api'
     import { reloadServerInfo, serverInfo } from 'gateway/lib/store'
+    import LanguageSwitcher from 'i18n/LanguageSwitcher.svelte'
     import { get } from 'svelte/store'
     import Fa from 'svelte-fa'
     import Router, {
@@ -220,6 +221,7 @@
                 </a>
             </div>
             <div class="me-auto"></div>
+            <LanguageSwitcher />
             <ThemeSwitcher />
         </footer>
     </div>

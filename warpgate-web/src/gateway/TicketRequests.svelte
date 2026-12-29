@@ -30,6 +30,7 @@
         type TicketRequestTarget,
     } from 'gateway/lib/api'
     import { serverInfo } from 'gateway/lib/store'
+    import { valueLabel } from 'i18n/values'
     import { onMount } from 'svelte'
     import Fa from 'svelte-fa'
 
@@ -383,14 +384,14 @@
                     <div class="list-group-item gap-3">
                         <span
                             class={statusColor(request.status)}
-                            title={request.status}
+                            title={valueLabel(request.status)}
                         >
                             <Fa icon={statusIcon(request.status)} fw />
                         </span>
                         <div class="me-auto">
                             <strong>{request.targetName}</strong>
                             <small class="d-block text-muted">
-                                {request.status}
+                                {valueLabel(request.status)}
                                 {#if request.denyReason}
                                     &mdash; {request.denyReason}
                                 {/if}

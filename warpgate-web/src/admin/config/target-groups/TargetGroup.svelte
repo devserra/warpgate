@@ -19,6 +19,7 @@
     import Loadable from 'common/Loadable.svelte'
     import StickyActionBar from 'common/StickyActionBar.svelte'
     import { setCurrentSidebarSubtitle } from 'common/sidebarState.svelte'
+    import { valueLabel } from 'i18n/values'
     import { replace } from 'svelte-spa-router'
     import { VALID_CHOICES } from './common'
 
@@ -158,10 +159,10 @@
                                         e.preventDefault()
                                         color = value
                                     }}
-                                    title={value || 'None'}
+                                    title={valueLabel(value) || 'None'}
                                 >
                                     <GroupColorIcon color={value} />
-                                    <span>{value || 'None'}</span>
+                                    <span>{valueLabel(value) || 'None'}</span>
                                 </button>
                             {/each}
                         </div>

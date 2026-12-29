@@ -10,6 +10,7 @@
     import RequestsButton from 'common/RequestsButton.svelte'
     import ThemeSwitcher from 'common/ThemeSwitcher.svelte'
     import { reloadServerInfo, serverInfo } from 'gateway/lib/store'
+    import LanguageSwitcher from 'i18n/LanguageSwitcher.svelte'
     import { get } from 'svelte/store'
     import Fa from 'svelte-fa'
     import Router, { push, type RouteDetail } from 'svelte-spa-router'
@@ -206,6 +207,7 @@
                 {:else}
                     <div class="me-auto"></div>
                 {/if}
+                <LanguageSwitcher />
                 <ThemeSwitcher />
             </footer>
         {/if}

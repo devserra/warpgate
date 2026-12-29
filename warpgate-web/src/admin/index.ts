@@ -1,9 +1,12 @@
 import { mount } from 'svelte'
-import '../theme'
 import 'common/modifiedLinkClicks'
-import App from './App.svelte'
+import { initI18n } from 'i18n'
 
-mount(App, {
-    // biome-ignore lint/style/noNonNullAssertion: x
-    target: document.getElementById('app')!,
+initI18n().then(async () => {
+    // Comes with the theme, which has to be loaded after the styles of the app
+    const { default: App } = await import('./App.svelte')
+    mount(App, {
+        // biome-ignore lint/style/noNonNullAssertion: x
+        target: document.getElementById('app')!,
+    })
 })

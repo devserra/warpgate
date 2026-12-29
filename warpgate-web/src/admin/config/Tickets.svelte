@@ -20,6 +20,7 @@
     import OnboardingHint from 'common/OnboardingHint.svelte'
     import RelativeDate from 'common/RelativeDate.svelte'
     import { statusColor, statusIcon } from 'common/ticketRequestStatus'
+    import { valueLabel } from 'i18n/values'
     import Fa from 'svelte-fa'
     import { link } from 'svelte-spa-router'
 
@@ -219,7 +220,7 @@
                         <div class="list-group-item">
                             <span
                                 class={statusColor(request.status)}
-                                title={request.status}
+                                title={valueLabel(request.status)}
                             >
                                 <Fa icon={statusIcon(request.status)} fw />
                             </span>

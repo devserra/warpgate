@@ -1,9 +1,10 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
+import { i18n } from './src/i18n/vitePlugin.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [svelte()],
+    plugins: [i18n(), svelte()],
     base: '/@warpgate',
     build: {
         sourcemap: true,

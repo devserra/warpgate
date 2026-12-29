@@ -1,4 +1,6 @@
 import { api } from 'gateway/lib/api'
+import { getLocale } from 'i18n/locale'
+import { setLocale } from 'i18n/locales/embed.loader.svelte.js'
 import { mount } from 'svelte'
 import EmbeddedUI from './EmbeddedUI.svelte'
 
@@ -53,3 +55,6 @@ setTimeout(() =>
 )
 
 forceSecureWebSocketURLs()
+
+// Throws if the page may not use localStorage, so it has to come last
+setLocale(getLocale())
