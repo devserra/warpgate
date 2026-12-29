@@ -58,8 +58,8 @@ msgid "Sent as POST to <0/>"
 msgstr "以 POST 方式发送到 <0/>"
 
 #: src/admin/App.svelte
-msgid "<0/> · <1><0/> <1>GitHub</1></1> · <2><0/> <1>Professional support</1></2> <3/> <4/> <5/>"
-msgstr "<0/> · <1><0/> <1>GitHub</1></1> · <2><0/> <1>专业支持</1></2> <3/> <4/> <5/>"
+msgid "<0/> · <1><0/> <1>GitHub</1></1> · <2><0/> <1>Professional support</1></2> <3/> <4/>"
+msgstr "<0/> · <1><0/> <1>GitHub</1></1> · <2><0/> <1>专业支持</1></2> <3/> <4/>"
 
 #: src/admin/App.svelte
 #: src/admin/config/sso/SsoProviderFields.svelte
@@ -6158,6 +6158,14 @@ msgid "Dark"
 msgstr "深色"
 
 #: src/i18n/values.ts
+msgid "Deprecated duration format for `ssh.keepalive_interval` — replace it with `{humantime}`"
+msgstr "`ssh.keepalive_interval` 的时长格式已弃用，请改为 `{humantime}`"
+
+#: src/i18n/values.ts
+msgid "Ignoring unknown config key `{path}` — likely a typo or a misplaced key; it has NO effect"
+msgstr "已忽略未知的配置项 `{path}`，可能是拼写错误或放错了位置，它不会生效"
+
+#: src/i18n/values.ts
 msgid "Info"
 msgstr "信息"
 
@@ -6179,6 +6187,10 @@ msgid "Primary"
 msgstr "主要"
 
 #: src/i18n/values.ts
+msgid "SSH host keys are still read from {} and imported into the database. Remove the `ssh.keys` config option and delete the key files to complete the migration; in the future Warpgate will stop reading these files."
+msgstr "SSH 主机密钥仍从 {} 读取并导入数据库。请删除配置项 `ssh.keys` 和这些密钥文件以完成迁移，Warpgate 今后将不再读取这些文件。"
+
+#: src/i18n/values.ts
 msgid "Secondary"
 msgstr "次要"
 
@@ -6187,5 +6199,65 @@ msgid "Success"
 msgstr "成功"
 
 #: src/i18n/values.ts
+msgid "Target credentials are stored unencrypted. Set the `WARPGATE_ENCRYPTION_KEY` environment variable to encrypt them at rest: https://warpgate.null.page/encryption/"
+msgstr "目标凭据目前以明文存储。设置环境变量 `WARPGATE_ENCRYPTION_KEY` 即可启用静态加密：https://warpgate.null.page/encryption/"
+
+#: src/i18n/values.ts
+msgid "The SOCKS listener is off: SOCKS is not encrypted, and `socks.listen` is set to the non-loopback address `{}`. Set `socks.allow_cleartext: true` to listen there."
+msgstr "SOCKS 监听器未启用：SOCKS 不加密，而 `socks.listen` 设置的 `{}` 不是本机回环地址。要在该地址监听，请设置 `socks.allow_cleartext: true`。"
+
+#: src/i18n/values.ts
+msgid "The SSO provider config has been imported into the database and are editable in the UI. You can remove the `sso_providers` config section."
+msgstr "SSO 提供方的配置已导入数据库，可以在界面中修改。配置段 `sso_providers` 可以删除。"
+
+#: src/i18n/values.ts
+msgid "The `recordings` config section is deprecated. Its values have been imported into the database, you can remove this section from the file."
+msgstr "配置段 `recordings` 已弃用，其中的值已导入数据库，可以从配置文件中删除这一段。"
+
+#: src/i18n/values.ts
+msgid "The `ssh.{option}` config option is deprecated. Its value has been imported into the database, you can remove it from the file."
+msgstr "配置项 `ssh.{option}` 已弃用，它的值已导入数据库，可以从配置文件中删除。"
+
+#: src/i18n/values.ts
+msgid "The `web_admin` config section is deprecated. Rename it to `http`."
+msgstr "配置段 `web_admin` 已弃用，请改名为 `http`。"
+
+#: src/i18n/values.ts
+msgid "The cluster encrypts credentials with key {current_fp}, but WARPGATE_ENCRYPTION_KEY is not set on this node, so stored credentials cannot be used here."
+msgstr "集群使用密钥 {current_fp} 加密凭据，但此节点没有设置 WARPGATE_ENCRYPTION_KEY，因此无法在此节点使用已存储的凭据。"
+
+#: src/i18n/values.ts
+msgid "This node's encryption key ({own}) is not the cluster's current encryption key ({current_fp}). Stored credentials cannot be used on this node until its WARPGATE_ENCRYPTION_KEY is updated."
+msgstr "此节点的加密密钥（{own}）不是集群当前的加密密钥（{current_fp}）。更新此节点的 WARPGATE_ENCRYPTION_KEY 之前，无法在此节点使用已存储的凭据。"
+
+#: src/i18n/values.ts
 msgid "Warning"
 msgstr "警告"
+
+#: src/i18n/values.ts
+msgid "Your `external_host` config option is set to `{ext}` - only `{host}` will be used. {tip}"
+msgstr "配置项 `external_host` 的值是 `{ext}`，但只会使用其中的 `{host}`。{tip}"
+
+#: src/i18n/values.ts
+msgid "Your `external_host` config option is set to `{ext}`, which is not a hostname and will be ignored. {tip}"
+msgstr "配置项 `external_host` 的值 `{ext}` 不是主机名，将被忽略。{tip}"
+
+#: src/i18n/values.ts
+msgid "`WARPGATE_ENCRYPTION_KEY_OLD` is set without `WARPGATE_ENCRYPTION_KEY`: existing credentials stay readable, but new credentials will be stored unencrypted."
+msgstr "设置了 `WARPGATE_ENCRYPTION_KEY_OLD`，但没有设置 `WARPGATE_ENCRYPTION_KEY`：已有凭据仍可读取，但新凭据将以明文存储。"
+
+#: src/i18n/values.ts
+msgid "`external_host` takes a bare hostname - set the external port via the `http.external_port` instead."
+msgstr "`external_host` 只接受主机名，外部端口请用 `http.external_port` 设置。"
+
+#: src/i18n/values.ts
+msgid "`ssh.keys` points to {} but holds no host keys; the database keys are used. Remove this option from the config."
+msgstr "`ssh.keys` 指向 {}，但其中没有主机密钥，目前使用的是数据库中的密钥。请从配置中删除此项。"
+
+#: src/i18n/values.ts
+msgid "{count} stored credential(s) are encrypted, but `WARPGATE_ENCRYPTION_KEY` is not set, so those targets cannot be connected to: {list}"
+msgstr "有 {count} 个已存储的凭据经过加密，但没有设置 `WARPGATE_ENCRYPTION_KEY`，因此无法连接这些目标：{list}"
+
+#: src/i18n/values.ts
+msgid "{count} stored credential(s) were encrypted with a key other than the current `WARPGATE_ENCRYPTION_KEY` ({}) and cannot be used: {list}"
+msgstr "有 {count} 个已存储的凭据不是用当前的 `WARPGATE_ENCRYPTION_KEY`（{}）加密的，无法使用：{list}"

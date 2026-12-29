@@ -13,14 +13,14 @@
     const current = getLocale()
 </script>
 
-<Dropdown direction="up">
+<Dropdown>
     <DropdownToggle
         color="link"
-        class="d-flex align-items-center gap-2"
+        class="d-flex align-items-center gap-2 text-nowrap px-2 py-1 py-sm-0 me-2"
         title="Language"
     >
         <Fa icon={faGlobe} fw />
-        {LOCALE_NAMES[current]}
+        <span class="d-none d-sm-inline">{LOCALE_NAMES[current]}</span>
     </DropdownToggle>
     <DropdownMenu end>
         {#each locales as locale (locale)}

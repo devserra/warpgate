@@ -1,6 +1,8 @@
-// Lists the text that needs translating, and fails if a translation doesn't have
-// the same placeholders as the English text
+// Lists the text that needs translating and the text of the backend that has
+// changed, and fails if a translation doesn't have the same placeholders as the
+// English text
 
+import { globSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import config from '../../wuchale.config.js'
 
@@ -14,11 +16,11 @@ const storage = await config.adapters.main.storage({
 })
 const items = await storage.load()
 
-/** All `{0}`, `<0/>` and `<0>…</0>`, which are numbered anew within an element */
+/** All `{0}`, `{name}`, `<0/>` and `<0>…</0>`, numbered anew within an element */
 function placeholders(text) {
     const parents = []
     const found = []
-    for (const [tag] of text.matchAll(/\{\d+\}|<\/?\d+\/?>/g)) {
+    for (const [tag] of text.matchAll(/\{\w*\}|<\/?\d+\/?>/g)) {
         if (tag.startsWith('</')) {
             parents.pop()
         }
@@ -68,5 +70,18 @@ for (const locale of targetLocales) {
             `${locale}: different placeholders than in the English text${list(broken).join('')}`,
         )
         process.exitCode = 1
+    }
+}
+
+const backend = await Promise.all(
+    globSync('../warpgate*/src/**/*.rs').map(f => readFile(f, 'utf8')),
+)
+for (const item of items) {
+    const text = item.translations.get(sourceLocale)
+    if (
+        item.references.some(r => r.file === 'src/i18n/values.ts') &&
+        !backend.some(source => source.includes(text))
+    ) {
+        console.log(`No longer in the backend, see src/i18n/values.ts: ${text}`)
     }
 }

@@ -150,7 +150,9 @@
         {#if redirecting}
             <DelayedSpinner />
         {:else}
-            <div class="d-flex align-items-center mt-5 mb-5">
+            <div
+                class="d-flex flex-wrap align-items-center row-gap-3 mt-5 mb-5"
+            >
                 <a class="logo" href="/@warpgate">
                     <Brand />
                 </a>
@@ -166,6 +168,7 @@
                         </a>
                     {/if}
 
+                    <LanguageSwitcher />
                     <AuthBar />
                 </div>
             </div>
@@ -207,7 +210,6 @@
                 {:else}
                     <div class="me-auto"></div>
                 {/if}
-                <LanguageSwitcher />
                 <ThemeSwitcher />
             </footer>
         {/if}

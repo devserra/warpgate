@@ -13,6 +13,7 @@
     import { SyncStatus } from 'gateway/lib/api'
     import { reloadServerInfo, serverInfo } from 'gateway/lib/store'
     import LanguageSwitcher from 'i18n/LanguageSwitcher.svelte'
+    import { warningLabel } from 'i18n/values'
     import { get } from 'svelte/store'
     import Fa from 'svelte-fa'
     import Router, {
@@ -168,6 +169,7 @@
             <span class="ms-3"></span>
             <div class="ms-auto d-flex align-items-center">
                 <RequestsButton collapsed class="me-4" />
+                <LanguageSwitcher />
                 <AuthBar />
             </div>
         </header>
@@ -177,7 +179,7 @@
                     <strong>Issues found:</strong>
                     <ul class="mb-0 mt-2">
                         {#each $serverInfo.configWarnings as warning (warning)}
-                            <li>{warning}</li>
+                            <li>{warningLabel(warning)}</li>
                         {/each}
                     </ul>
                 </Alert>
@@ -221,7 +223,6 @@
                 </a>
             </div>
             <div class="me-auto"></div>
-            <LanguageSwitcher />
             <ThemeSwitcher />
         </footer>
     </div>
@@ -272,6 +273,7 @@
 
     header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         padding: 7px 0;
         margin: 10px 0 20px;
