@@ -4,8 +4,9 @@
     import AsyncButton from 'common/AsyncButton.svelte'
     import { stringifyError } from 'common/errors'
     import GroupColorIcon from 'common/GroupColorIcon.svelte'
+    import { link } from 'common/link'
     import { valueLabel } from 'i18n/values'
-    import { link, replace } from 'svelte-spa-router'
+    import { replace } from 'svelte-spa-router'
     import { VALID_CHOICES } from './common'
 
     let name = $state('')
@@ -72,8 +73,10 @@
                 {#each VALID_CHOICES as value (value)}
                     <button
                         type="button"
-                        class="btn btn-secondary"
-                        class:active={color === value}
+                        class={[
+                            'btn btn-secondary',
+                            { active: color === value },
+                        ]}
                         onclick={e => {
                             e.preventDefault()
                             color = value
@@ -89,7 +92,11 @@
 
         <div class="d-flex gap-2 mt-5">
             <AsyncButton click={save} color="primary">Create</AsyncButton>
-            <a class="btn btn-secondary" href="/manage/target-groups" use:link>
+            <a
+                class="btn btn-secondary"
+                href="/manage/target-groups"
+                {@attach link}
+            >
                 Cancel
             </a>
         </div>

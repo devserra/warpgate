@@ -69,7 +69,7 @@
         '/': wrap({
             asyncComponent: () => import('./TargetList.svelte'),
             props: {
-                'on:navigation': () => (redirecting = true),
+                onnavigation: () => (redirecting = true),
             },
             conditions: [requireLogin],
         }),
@@ -141,7 +141,7 @@
     }
 </script>
 
-<svelte:window on:pageshow={onPageResume} />
+<svelte:window onpageshow={onPageResume} />
 
 <BannerModal banner={$serverInfo?.banner ?? ''} />
 
@@ -180,7 +180,7 @@
                     <Button
                         color="success"
                         class="mb-4 d-flex align-items-center w-100 text-start"
-                        on:click={() => {
+                        onclick={() => {
                             push(`/login/${authRequest.id}`)
                         }}
                     >

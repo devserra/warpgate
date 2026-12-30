@@ -5,6 +5,7 @@
     import AuthBar from 'common/AuthBar.svelte'
     import Brand from 'common/Brand.svelte'
     import Loadable from 'common/Loadable.svelte'
+    import { link } from 'common/link'
     import Redirect from 'common/Redirect.svelte'
     import RequestsButton from 'common/RequestsButton.svelte'
     import Sidebar from 'common/Sidebar.svelte'
@@ -14,13 +15,10 @@
     import { reloadServerInfo, serverInfo } from 'gateway/lib/store'
     import LanguageSwitcher from 'i18n/LanguageSwitcher.svelte'
     import { warningLabel } from 'i18n/values'
+    import { fromAction } from 'svelte/attachments'
     import { get } from 'svelte/store'
     import Fa from 'svelte-fa'
-    import Router, {
-        link,
-        router,
-        type WrappedComponent,
-    } from 'svelte-spa-router'
+    import Router, { router, type WrappedComponent } from 'svelte-spa-router'
     import active from 'svelte-spa-router/active'
     import { wrap } from 'svelte-spa-router/wrap'
     import AnalyticsConsentModal from './AnalyticsConsentModal.svelte'
@@ -120,11 +118,7 @@
 </script>
 
 <Loadable promise={initPromise}>
-    <div
-        class="app"
-        class:container-lg={!wideMode}
-        class:container-max={wideMode}
-    >
+    <div class={['app', wideMode ? 'container-max' : 'container-lg']}>
         <header>
             {#if sidebar.items}
                 <Button
@@ -142,29 +136,41 @@
             {#if $serverInfo?.username}
                 <a
                     class="navlink"
-                    use:link
-                    use:active={{ path: /^\/status\// }}
+                    {@attach link}
+                    {@attach fromAction(active, () => ({
+                        path: /^\/status\//,
+                    }))}
                     href="/status/sessions"
                 >
                     Status
                 </a>
                 <a
                     class="navlink"
-                    use:link
-                    use:active={{ path: /^\/manage\// }}
+                    {@attach link}
+                    {@attach fromAction(active, () => ({
+                        path: /^\/manage\//,
+                    }))}
                     href="/manage"
                 >
                     Manage
                 </a>
                 <a
                     class="navlink"
-                    use:link
-                    use:active={{ path: /^\/config\// }}
+                    {@attach link}
+                    {@attach fromAction(active, () => ({
+                        path: /^\/config\//,
+                    }))}
                     href="/config"
                 >
                     Config
                 </a>
-                <a class="navlink" use:link use:active href="/log">Log</a>
+                <a
+                    class="navlink"
+                    {@attach link}
+                    {@attach fromAction(active)}
+                    href="/log"
+                    >Log</a
+                >
             {/if}
             <span class="ms-3"></span>
             <div class="ms-auto d-flex align-items-center">
@@ -188,7 +194,7 @@
                 <Alert color="danger" fade={false} class="mb-3">
                     <strong>GitOps sync is failing:</strong>
                     {$serverInfo.gitopsSync.error?.split('\n')[0]}
-                    <a href="/status/gitops" use:link>Details</a>
+                    <a href="/status/gitops" {@attach link}>Details</a>
                 </Alert>
             {/if}
             <div class="d-flex">

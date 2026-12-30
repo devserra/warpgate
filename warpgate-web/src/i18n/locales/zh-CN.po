@@ -5052,8 +5052,12 @@ msgid "Choose a certificate"
 msgstr "选择证书"
 
 #: src/common/ConnectionInstructions.svelte
-msgid "Example MySQL command"
-msgstr "MySQL 命令示例"
+msgid "Example MariaDB client command"
+msgstr "MariaDB 客户端命令示例"
+
+#: src/common/ConnectionInstructions.svelte
+msgid "Example MySQL client command"
+msgstr "MySQL 客户端命令示例"
 
 #: src/common/ConnectionInstructions.svelte
 msgid "Example PostgreSQL command"
@@ -5096,7 +5100,6 @@ msgid "Kubeconfig file"
 msgstr "kubeconfig 文件"
 
 #: src/common/ConnectionInstructions.svelte
-#: src/common/ConnectionInstructions.svelte
 msgid "Make sure you've set your client to require TLS and allowed cleartext password authentication."
 msgstr "请确保你的客户端已设置为要求 TLS，并允许明文密码认证。"
 
@@ -5115,6 +5118,10 @@ msgstr "无私钥"
 #: src/common/ConnectionInstructions.svelte
 msgid "OIDC with kubelogin"
 msgstr "使用 kubelogin 的 OIDC"
+
+#: src/common/ConnectionInstructions.svelte
+msgid "Other clients must be set to require TLS and allow cleartext password authentication."
+msgstr "其他客户端必须设置为要求 TLS，并允许明文密码认证。"
 
 #: src/common/ConnectionInstructions.svelte
 msgid "PostgreSQL endpoint"

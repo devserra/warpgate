@@ -53,8 +53,11 @@
                                         {#if cert.expiry}
                                             &middot;
                                             <span
-                                                class:text-danger={cert.expiry <
-                                                    new Date()}
+                                                class={{
+                                                    'text-danger':
+                                                        cert.expiry <
+                                                        new Date(),
+                                                }}
                                             >
                                                 expires
                                                 <RelativeDate
